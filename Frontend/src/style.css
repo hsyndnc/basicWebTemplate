@@ -1,0 +1,121 @@
+:root {
+  /* Color Palette - Premium Modern (Dark/Light adaption happens in media query) */
+  /* Color Palette - Real Estate Light Grey Theme */
+  --primary-color: #4f46e5;
+  /* Modern Indigo */
+  --primary-hover: #4338ca;
+  --secondary-color: #64748b;
+  /* Slate Grey */
+  --accent-color: #6366f1;
+
+  --bg-color: #f8fafc;
+  /* Very Light Grey */
+  --text-color: #334155;
+  /* Dark Grey Text */
+  --surface-color: #e2e8f0;
+  /* Card Color: Light Grey */
+  --border-color: #cbd5e1;
+
+  /* Typography */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  /* Spacing & Layout */
+  --container-width: 1200px;
+  --header-height: 70px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  /* More transparent */
+  --glass-border: 1px solid rgba(255, 255, 255, 0.5);
+  --glass-blur: blur(40px);
+  /* Stronger blur */
+}
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.btn-outline:hover {
+  background-color: var(--surface-color);
+  border-color: var(--text-color);
+}
+
+section {
+  padding: 4rem 0;
+}

@@ -1,0 +1,154 @@
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+
+const isScrolled = ref(false)
+const mobileMenuOpen = ref(false)
+
+const handleScroll = () => {
+  isScrolled.value = window.scrollY > 20
+}
+
+const toggleMenu = () => {
+  mobileMenuOpen.value = !mobileMenuOpen.value
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll)
+  // Check initial scroll position in case page is refreshed while scrolled down
+  handleScroll()
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+})
+</script>
+
+<template>
+  <header :class="{ 'scrolled': isScrolled }">
+    <div class="container navbar-content">
+      <div class="logo">
+        <router-link to="/">
+          <span class="logo-icon">Target</span>Web
+        </router-link>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav">
+        <router-link to="/">Home</router-link>
+        <router-link to="/listings">Listings</router-link>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="btn btn-primary btn-sm">Add Listing</button>
+      </nav>
+
+      <!-- Mobile Toggle -->
+      <button class="menu-toggle" @click="toggleMenu" aria-label="Toggle menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <!-- Mobile Nav -->
+      <nav class="mobile-nav" :class="{ 'open': mobileMenuOpen }">
+        <router-link to="/" @click="mobileMenuOpen = false">Home</router-link>
+        <a href="#features" @click="mobileMenuOpen = false">Features</a>
+        <a href="#about" @click="mobileMenuOpen = false">About</a>
+        <a href="#contact" @click="mobileMenuOpen = false">Contact</a>
+      </nav>
+    </div>
+  </header>
+</template>
+
+<style scoped>
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+header.scrolled {
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur) saturate(180%);
+  -webkit-backdrop-filter: var(--glass-blur) saturate(180%);
+  border-bottom: var(--glass-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  color: var(--primary-color);
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.desktop-nav a {
+  font-weight: 500;
+  font-size: var(--text-sm);
+}
+
+.desktop-nav a:hover {
+  color: var(--primary-color);
+}
+
+.btn-sm {
+  padding: 0.5rem 1.25rem;
+  font-size: var(--text-sm);
+}
+
+/* Mobile Menu */
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+}
+
+.mobile-nav {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  background-color: var(--surface-color);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  transform: translateY(-150%);
+  transition: transform 0.3s ease;
+  z-index: 999;
+}
+
+.mobile-nav.open {
+  transform: translateY(0);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+</style>
