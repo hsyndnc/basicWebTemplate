@@ -34,3 +34,4 @@
 /Users/hsyndnc/Desktop/basıcWebTemplate/Backend/obj/Debug/net10.0/Backend.pdb
 /Users/hsyndnc/Desktop/basıcWebTemplate/Backend/obj/Debug/net10.0/Backend.genruntimeconfig.cache
 /Users/hsyndnc/Desktop/basıcWebTemplate/Backend/obj/Debug/net10.0/ref/Backend.dll
+/Users/hsyndnc/Desktop/basıcWebTemplate/Backend/obj/Debug/net10.0/Backend.sourcelink.json

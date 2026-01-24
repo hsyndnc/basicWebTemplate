@@ -18,6 +18,11 @@ const router = createRouter({
       path: '/listings/:id',
       name: 'listing-detail',
       component: () => import('../views/ListingDetailView.vue')
+    },
+    {
+      path: '/about',
+      name: 'about',
+      component: () => import('../views/AboutView.vue')
     }
   ]
 })

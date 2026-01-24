@@ -36,7 +36,7 @@ onUnmounted(() => {
       <nav class="desktop-nav">
         <router-link to="/">Home</router-link>
         <router-link to="/listings">Listings</router-link>
-        <a href="#about">About</a>
+        <router-link to="/about">About</router-link>
         <a href="#contact">Contact</a>
         <button class="btn btn-primary btn-sm">Add Listing</button>
       </nav>
@@ -66,15 +66,14 @@ header {
   height: var(--header-height);
   z-index: 1000;
   transition: all 0.3s ease;
-  background-color: transparent;
-}
-
-header.scrolled {
-  background-color: var(--glass-bg);
+  background-color: var(--glass-bg); /* Always Grey */
   backdrop-filter: var(--glass-blur) saturate(180%);
   -webkit-backdrop-filter: var(--glass-blur) saturate(180%);
   border-bottom: var(--glass-border);
-  box-shadow: var(--shadow-sm);
+}
+
+header.scrolled {
+  box-shadow: var(--shadow-sm); /* Only add shadow on scroll */
 }
 
 .navbar-content {

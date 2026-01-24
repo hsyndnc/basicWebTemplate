@@ -88,6 +88,47 @@ namespace Backend.Controllers
                     "https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=2670&auto=format&fit=crop"
                 },
                 IsFeatured = false
+            },
+
+            new Listing
+            {
+                Id = 5,
+                Title = "Commercial Land Plot",
+                Description = "Great investment opportunity for developers.",
+                Price = 8000000,
+                Currency = "TL",
+                Type = "Satılık",
+                Category = "Land",
+                Location = "Antalya, Turkey",
+                Bedrooms = 0,
+                Bathrooms = 0,
+                AreaSqM = 1000,
+                ImageUrls = new List<string>
+                {
+                    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2832&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=2670&auto=format&fit=crop"
+                },
+                IsFeatured = false
+            },
+            new Listing
+            {
+                Id = 6,
+                Title = "Commercial Land Plot",
+                Description = "Great investment opportunity for developers.",
+                Price = 8000000,
+                Currency = "TL",
+                Type = "Satılık",
+                Category = "Land",
+                Location = "Antalya, Turkey",
+                Bedrooms = 0,
+                Bathrooms = 0,
+                AreaSqM = 1000,
+                ImageUrls = new List<string>
+                {
+                    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2832&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=2670&auto=format&fit=crop"
+                },
+                IsFeatured = false
             }
         };
 

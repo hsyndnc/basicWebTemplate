@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
 import ListingCard from '../components/ListingCard.vue'
+import ContactSection from '../components/ContactSection.vue'
 
 const featuredListings = ref([])
 const loading = ref(true)
@@ -9,8 +10,8 @@ const loading = ref(true)
 onMounted(async () => {
   try {
     const response = await axios.get('http://localhost:5031/api/listing')
-    // Filter featured only
-    featuredListings.value = response.data.filter(l => l.isFeatured).slice(0, 3)
+    // Show top 6 listings regardless of featured status (for demo purposes)
+    featuredListings.value = response.data.slice(0, 6)
   } catch (error) {
     console.error('Error fetching listings:', error)
   } finally {
@@ -80,10 +81,15 @@ onMounted(async () => {
         </div>
         
         <div class="view-all-container">
-           <router-link to="/listings" class="btn btn-outline">View All Listings</router-link>
+           <router-link to="/listings" class="btn btn-outline">Tüm İlanları Gör</router-link>
         </div>
       </div>
     </section>
+
+
+
+    <!-- Contact Section Component -->
+    <ContactSection id="contact" />
   </div>
 </template>
 
@@ -158,15 +164,55 @@ onMounted(async () => {
   text-align: center;
 }
 
-.exp-number {
-  display: block;
-  font-size: 2.5rem;
-  font-weight: 800;
-  line-height: 1;
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0,0,0,0.05);
 }
 
-.exp-text {
-  font-size: 0.9rem;
+.hero-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background-color: rgba(255,255,255,0.6); /* Semi-transparent white */
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+
+.hero-stat-item:hover {
+  transform: translateY(-3px);
+  background-color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon-sm {
+  font-size: 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.stat-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-color);
+  line-height: 1.1;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--secondary-color);
   font-weight: 600;
 }
 
@@ -203,9 +249,21 @@ onMounted(async () => {
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, 1fr); /* Force 3 columns as requested */
   gap: 2rem;
   margin-bottom: 3rem;
+}
+
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .view-all-container {
@@ -234,6 +292,74 @@ onMounted(async () => {
   
   .search-box {
     width: 100%;
+  }
+}
+
+/* About Section Styles */
+.about-section {
+  padding: 6rem 0;
+  background-color: #ffffff; /* White background to contrast with grey pages */
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.about-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.about-content p {
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.about-features {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.about-features li {
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.about-image-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  height: 500px;
+}
+
+.about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .about-content p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .about-features {
+    display: inline-block;
+    text-align: left;
   }
 }
 </style>

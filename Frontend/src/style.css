@@ -38,8 +38,9 @@
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  --glass-bg: rgba(255, 255, 255, 0.5);
-  /* More transparent */
+  --glass-bg: rgba(226, 232, 240, 0.95);
+  /* Matched to Hero Card (#e2e8f0) */
+  /* More solid/grey */
   --glass-border: 1px solid rgba(255, 255, 255, 0.5);
   --glass-blur: blur(40px);
   /* Stronger blur */

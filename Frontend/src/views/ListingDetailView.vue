@@ -149,6 +149,7 @@ const getTypeClass = (type) => {
 <style scoped>
 .detail-page {
   padding: 4rem 0;
+  margin-top: 80px; /* Spacing for fixed navbar */
   background-color: var(--bg-color);
   min-height: 80vh;
 }
@@ -289,14 +290,21 @@ const getTypeClass = (type) => {
 }
 
 .agent-box {
-  background-color: var(--bg-color);
-  padding: 1.5rem;
-  border-radius: var(--radius-md);
+  background-color: white; /* White card inside grey surface */
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-top: 2rem;
+  border: 1px solid var(--border-color);
 }
 
 .agent-box h3 {
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
 }
 
 .agent-info {

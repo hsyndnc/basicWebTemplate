@@ -76,8 +76,10 @@ const filteredListings = computed(() => {
 <style scoped>
 .header-section {
   background-color: var(--surface-color);
-  padding: 4rem 0 2rem;
+  padding: 4rem 0 4rem;
+  margin-top: 120px; /* Physical gap from top */
   margin-bottom: 2rem;
+  border-radius: var(--radius-lg); /* Optional: rounded corners since it's floating now */
   text-align: center;
 }
 
