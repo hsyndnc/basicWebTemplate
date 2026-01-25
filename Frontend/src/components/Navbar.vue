@@ -1,6 +1,9 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 
+const router = useRouter()
+const route = useRoute()
 const isScrolled = ref(false)
 const mobileMenuOpen = ref(false)
 
@@ -12,9 +15,30 @@ const toggleMenu = () => {
   mobileMenuOpen.value = !mobileMenuOpen.value
 }
 
+const scrollToContact = async () => {
+  mobileMenuOpen.value = false
+  
+  // If we are not on home, go to home
+  if (route.path !== '/') {
+    await router.push('/')
+    // Short wait for DOM to mount Contact section
+    setTimeout(() => {
+      const contactSection = document.getElementById('contact')
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' })
+      }
+    }, 300)
+  } else {
+    // Already on home matches, direct scroll
+    const contactSection = document.getElementById('contact')
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+}
+
 onMounted(() => {
   window.addEventListener('scroll', handleScroll)
-  // Check initial scroll position in case page is refreshed while scrolled down
   handleScroll()
 })
 
@@ -37,7 +61,7 @@ onUnmounted(() => {
         <router-link to="/">Home</router-link>
         <router-link to="/listings">Listings</router-link>
         <router-link to="/about">About</router-link>
-        <a href="#contact">Contact</a>
+        <a href="#" @click.prevent="scrollToContact">Contact</a>
         <button class="btn btn-primary btn-sm">Add Listing</button>
       </nav>
 
@@ -49,9 +73,9 @@ onUnmounted(() => {
       <!-- Mobile Nav -->
       <nav class="mobile-nav" :class="{ 'open': mobileMenuOpen }">
         <router-link to="/" @click="mobileMenuOpen = false">Home</router-link>
-        <a href="#features" @click="mobileMenuOpen = false">Features</a>
-        <a href="#about" @click="mobileMenuOpen = false">About</a>
-        <a href="#contact" @click="mobileMenuOpen = false">Contact</a>
+        <router-link to="/listings" @click="mobileMenuOpen = false">Listings</router-link>
+        <router-link to="/about" @click="mobileMenuOpen = false">About</router-link>
+        <a href="#" @click.prevent="scrollToContact">Contact</a>
       </nav>
     </div>
   </header>

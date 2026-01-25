@@ -133,9 +133,44 @@ namespace Backend.Controllers
         };
 
         [HttpGet]
-        public ActionResult<IEnumerable<Listing>> GetAll()
+        public ActionResult<IEnumerable<Listing>> GetAll(
+            [FromQuery] string? type,
+            [FromQuery] string? category,
+            [FromQuery] decimal? minPrice,
+            [FromQuery] decimal? maxPrice,
+            [FromQuery] string? search)
         {
-            return Ok(Listings);
+            var query = Listings.AsQueryable();
+
+            if (!string.IsNullOrEmpty(type) && type != "All")
+            {
+                query = query.Where(l => l.Type == type);
+            }
+
+            if (!string.IsNullOrEmpty(category) && category != "All")
+            {
+                query = query.Where(l => l.Category == category);
+            }
+
+            if (minPrice.HasValue)
+            {
+                query = query.Where(l => l.Price >= minPrice.Value);
+            }
+
+            if (maxPrice.HasValue)
+            {
+                query = query.Where(l => l.Price <= maxPrice.Value);
+            }
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                var lowerSearch = search.ToLower();
+                query = query.Where(l => 
+                    l.Title.ToLower().Contains(lowerSearch) || 
+                    l.Location.ToLower().Contains(lowerSearch));
+            }
+
+            return Ok(query.ToList());
         }
 
         [HttpGet("{id}")]

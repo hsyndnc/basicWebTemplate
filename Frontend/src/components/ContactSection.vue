@@ -91,6 +91,7 @@ const submitForm = () => {
 .contact-section {
   padding: 6rem 0;
   background-color: var(--bg-color);
+  scroll-margin-top: 100px; /* Ensures scroll stops below the navbar */
 }
 
 .section-header {
