@@ -1,5 +1,27 @@
 <script setup>
+import { useRouter, useRoute } from 'vue-router'
+
 const currentYear = new Date().getFullYear()
+const router = useRouter()
+const route = useRoute()
+
+const scrollToContact = async () => {
+  if (route.path !== '/') {
+    await router.push('/')
+    setTimeout(() => {
+      const contactSection = document.getElementById('contact')
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' })
+      }
+    }, 300)
+  } else {
+    // Already on home matches, direct scroll
+    const contactSection = document.getElementById('contact')
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+}
 </script>
 
 <template>
@@ -7,29 +29,29 @@ const currentYear = new Date().getFullYear()
     <div class="container footer-content">
       <div class="footer-col">
         <h3>TargetWeb</h3>
-        <p>A premium, universal web template built with .NET and Vue.js.</p>
+        <p>Gayrimenkul sektöründe güvenilir çözüm ortağınız. Modern ve kullanıcı dostu arayüzlerimizle hizmetinizdeyiz.</p>
       </div>
       
       <div class="footer-col">
-        <h4>Links</h4>
+        <h4>Bağlantılar</h4>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Services</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><router-link to="/">Anasayfa</router-link></li>
+          <li><router-link to="/listings">İlanlar</router-link></li>
+          <li><router-link to="/about">Hakkımızda</router-link></li>
+          <li><a href="#" @click.prevent="scrollToContact">İletişim</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Legal</h4>
+        <h4>Yasal</h4>
         <ul>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Gizlilik Politikası</a></li>
+          <li><a href="#">Kullanım Şartları</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Connect</h4>
+        <h4>Sosyal Medya</h4>
         <div class="social-links">
           <a href="#" aria-label="Twitter">TW</a>
           <a href="#" aria-label="GitHub">GH</a>

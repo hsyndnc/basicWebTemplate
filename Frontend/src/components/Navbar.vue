@@ -57,12 +57,12 @@ onUnmounted(() => {
       </div>
 
       <!-- Desktop Nav -->
+      <!-- Desktop Nav -->
       <nav class="desktop-nav">
-        <router-link to="/">Home</router-link>
-        <router-link to="/listings">Listings</router-link>
-        <router-link to="/about">About</router-link>
-        <a href="#" @click.prevent="scrollToContact">Contact</a>
-        <button class="btn btn-primary btn-sm">Add Listing</button>
+        <router-link to="/">Anasayfa</router-link>
+        <router-link to="/listings">İlanlar</router-link>
+        <router-link to="/about">Hakkımızda</router-link>
+        <a href="#" @click.prevent="scrollToContact">İletişim</a>
       </nav>
 
       <!-- Mobile Toggle -->
@@ -72,10 +72,10 @@ onUnmounted(() => {
 
       <!-- Mobile Nav -->
       <nav class="mobile-nav" :class="{ 'open': mobileMenuOpen }">
-        <router-link to="/" @click="mobileMenuOpen = false">Home</router-link>
-        <router-link to="/listings" @click="mobileMenuOpen = false">Listings</router-link>
-        <router-link to="/about" @click="mobileMenuOpen = false">About</router-link>
-        <a href="#" @click.prevent="scrollToContact">Contact</a>
+        <router-link to="/" @click="mobileMenuOpen = false">Anasayfa</router-link>
+        <router-link to="/listings" @click="mobileMenuOpen = false">İlanlar</router-link>
+        <router-link to="/about" @click="mobileMenuOpen = false">Hakkımızda</router-link>
+        <a href="#" @click.prevent="scrollToContact">İletişim</a>
       </nav>
     </div>
   </header>

@@ -27,6 +27,18 @@ const currentImage = computed(() => {
   return listing.value.imageUrls[selectedImageIndex.value]
 })
 
+const nextImage = () => {
+  if (listing.value && listing.value.imageUrls) {
+    selectedImageIndex.value = (selectedImageIndex.value + 1) % listing.value.imageUrls.length
+  }
+}
+
+const prevImage = () => {
+  if (listing.value && listing.value.imageUrls) {
+    selectedImageIndex.value = (selectedImageIndex.value - 1 + listing.value.imageUrls.length) % listing.value.imageUrls.length
+  }
+}
+
 const getTypeClass = (type) => {
   if (type === 'Satılık') return 'sale'
   if (type === 'Kiralık') return 'rent'
@@ -50,6 +62,10 @@ const getTypeClass = (type) => {
         <div class="main-image-frame">
           <img :src="currentImage" :alt="listing.title" class="main-image" />
           <div class="badge-type" :class="getTypeClass(listing.type)">{{ listing.type }}</div>
+          
+          <!-- Navigation Buttons -->
+          <button class="nav-btn prev" @click="prevImage" v-if="listing.imageUrls.length > 1">❮</button>
+          <button class="nav-btn next" @click="nextImage" v-if="listing.imageUrls.length > 1">❯</button>
         </div>
         
         <div class="thumbnail-row" v-if="listing.imageUrls && listing.imageUrls.length > 1">
@@ -191,11 +207,38 @@ const getTypeClass = (type) => {
 .badge-type.sale { background-color: #ef4444; }
 .badge-type.rent { background-color: #3b82f6; }
 
+/* Navigation Buttons */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: background-color 0.2s;
+  z-index: 2;
+}
+
+.nav-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.nav-btn.prev { left: 20px; }
+.nav-btn.next { right: 20px; }
+
 .thumbnail-row {
   display: flex;
+  flex-wrap: wrap; /* Wrap to show all images */
   gap: 1rem;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
+  margin-top: 1rem;
 }
 
 .thumbnail-btn {
