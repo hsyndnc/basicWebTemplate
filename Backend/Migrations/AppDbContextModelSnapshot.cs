@@ -34,6 +34,14 @@ namespace Backend.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Admins");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            PasswordHash = "admin123",
+                            Username = "admin"
+                        });
                 });
 
             modelBuilder.Entity("Backend.Models.Listing", b =>
@@ -104,134 +112,6 @@ namespace Backend.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Listings");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AreaSqM = 350.0,
-                            Bathrooms = 3,
-                            Bedrooms = 4,
-                            BuildingAge = 5,
-                            Category = "House",
-                            Currency = "TL",
-                            Description = "A stunning 4-bedroom villa located on the coast with panoramic views.",
-                            FloorNumber = 1,
-                            HeatingType = "Klima",
-                            ImageUrls = "[\"/ilan-resimleri/ilan1.jpg\",\"/ilan-resimleri/ilan2.jpg\"]",
-                            IsFeatured = true,
-                            IsFurnished = true,
-                            ListingDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Location = "Bodrum, Turkey",
-                            Price = 12500000m,
-                            Title = "Modern Villa with Sea View",
-                            Type = "Satılık"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AreaSqM = 120.0,
-                            Bathrooms = 2,
-                            Bedrooms = 2,
-                            BuildingAge = 2,
-                            Category = "Apartment",
-                            Currency = "TL",
-                            Description = "High-end apartment walking distance to all amenities.",
-                            FloorNumber = 15,
-                            HeatingType = "Merkezi",
-                            ImageUrls = "[\"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80\\u0026w=2670\\u0026auto=format\\u0026fit=crop\",\"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80\\u0026w=2680\\u0026auto=format\\u0026fit=crop\"]",
-                            IsFeatured = true,
-                            IsFurnished = true,
-                            ListingDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Location = "Istanbul, Turkey",
-                            Price = 35000m,
-                            Title = "Luxury Apartment in City Center",
-                            Type = "Kiralık"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            AreaSqM = 150.0,
-                            Bathrooms = 1,
-                            Bedrooms = 3,
-                            BuildingAge = 10,
-                            Category = "House",
-                            Currency = "TL",
-                            Description = "Perfect getaway home surrounded by nature.",
-                            FloorNumber = 1,
-                            HeatingType = "Şömine",
-                            ImageUrls = "[\"https://images.unsplash.com/photo-1542718610-a1d656d1884c?q=80\\u0026w=2670\\u0026auto=format\\u0026fit=crop\",\"https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80\\u0026w=2676\\u0026auto=format\\u0026fit=crop\"]",
-                            IsFeatured = false,
-                            IsFurnished = true,
-                            ListingDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Location = "Bolu, Turkey",
-                            Price = 4500000m,
-                            Title = "Cozy Cottage near Forest",
-                            Type = "Satılık"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AreaSqM = 1000.0,
-                            Bathrooms = 0,
-                            Bedrooms = 0,
-                            BuildingAge = 0,
-                            Category = "Land",
-                            Currency = "TL",
-                            Description = "Great investment opportunity for developers.",
-                            FloorNumber = 0,
-                            HeatingType = "Yok",
-                            ImageUrls = "[\"https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80\\u0026w=2832\\u0026auto=format\\u0026fit=crop\",\"https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80\\u0026w=2670\\u0026auto=format\\u0026fit=crop\"]",
-                            IsFeatured = false,
-                            IsFurnished = false,
-                            ListingDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Location = "Antalya, Turkey",
-                            Price = 8000000m,
-                            Title = "Commercial Land Plot",
-                            Type = "Satılık"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            AreaSqM = 200.0,
-                            Bathrooms = 2,
-                            Bedrooms = 3,
-                            BuildingAge = 1,
-                            Category = "Apartment",
-                            Currency = "TL",
-                            Description = "Luxurious penthouse with city skyline views.",
-                            FloorNumber = 20,
-                            HeatingType = "Yerden Isıtma",
-                            ImageUrls = "[\"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80\\u0026w=2670\\u0026auto=format\\u0026fit=crop\"]",
-                            IsFeatured = true,
-                            IsFurnished = false,
-                            ListingDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Location = "Izmir, Turkey",
-                            Price = 15000000m,
-                            Title = "Modern Penthouse",
-                            Type = "Satılık"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            AreaSqM = 450.0,
-                            Bathrooms = 4,
-                            Bedrooms = 5,
-                            BuildingAge = 0,
-                            Category = "Villa",
-                            Currency = "TL",
-                            Description = "Exclusive villa right on the beach.",
-                            FloorNumber = 1,
-                            HeatingType = "VRF",
-                            ImageUrls = "[\"https://images.unsplash.com/photo-1542718610-a1d656d1884c?q=80\\u0026w=2670\\u0026auto=format\\u0026fit=crop\"]",
-                            IsFeatured = true,
-                            IsFurnished = true,
-                            ListingDate = new DateTime(2026, 1, 26, 16, 14, 50, 618, DateTimeKind.Local).AddTicks(4480),
-                            Location = "Cesme, Turkey",
-                            Price = 25000000m,
-                            Title = "Seaside Villa",
-                            Type = "Satılık"
-                        });
                 });
 #pragma warning restore 612, 618
         }
